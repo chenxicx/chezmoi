@@ -1,0 +1,406 @@
+# OPENSPEC:START
+# OpenSpec shell completions configuration
+fpath=("/home/xichen/.oh-my-zsh/custom/completions" $fpath)
+autoload -Uz compinit
+compinit
+# OPENSPEC:END
+
+# If you come from bash you might have to change your $PATH.
+# export PATH=$HOME/bin:/usr/local/bin:$PATH
+
+# Path to your oh-my-zsh installation.
+export ZSH="$HOME/.oh-my-zsh"
+
+# Set name of the theme to load --- if set to "random", it will
+# load a random theme each time oh-my-zsh is loaded, in which case,
+# to know which specific one was loaded, run: echo $RANDOM_THEME
+# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
+ZSH_THEME="robbyrussell"
+
+# Set list of themes to pick from when loading at random
+# Setting this variable when ZSH_THEME=random will cause zsh to load
+# a theme from this variable instead of looking in $ZSH/themes/
+# If set to an empty array, this variable will have no effect.
+# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
+
+# Uncomment the following line to use case-sensitive completion.
+# CASE_SENSITIVE="true"
+
+# Uncomment the following line to use hyphen-insensitive completion.
+# Case-sensitive completion must be off. _ and - will be interchangeable.
+# HYPHEN_INSENSITIVE="true"
+
+# Uncomment one of the following lines to change the auto-update behavior
+# zstyle ':omz:update' mode disabled  # disable automatic updates
+# zstyle ':omz:update' mode auto      # update automatically without asking
+# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
+
+# Uncomment the following line to change how often to auto-update (in days).
+# zstyle ':omz:update' frequency 13
+
+# Uncomment the following line if pasting URLs and other text is messed up.
+# DISABLE_MAGIC_FUNCTIONS="true"
+
+# Uncomment the following line to disable colors in ls.
+# DISABLE_LS_COLORS="true"
+
+# Uncomment the following line to disable auto-setting terminal title.
+# DISABLE_AUTO_TITLE="true"
+
+# Uncomment the following line to enable command auto-correction.
+# ENABLE_CORRECTION="true"
+
+# Uncomment the following line to display red dots whilst waiting for completion.
+# You can also set it to another string to have that shown instead of the default red dots.
+# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
+# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
+# COMPLETION_WAITING_DOTS="true"
+
+# Uncomment the following line if you want to disable marking untracked files
+# under VCS as dirty. This makes repository status check for large repositories
+# much, much faster.
+# DISABLE_UNTRACKED_FILES_DIRTY="true"
+
+# Uncomment the following line if you want to change the command execution time
+# stamp shown in the history command output.
+# You can set one of the optional three formats:
+# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
+# or set a custom format using the strftime function format specifications,
+# see 'man strftime' for details.
+# HIST_STAMPS="mm/dd/yyyy"
+
+# Would you like to use another custom folder than $ZSH/custom?
+# ZSH_CUSTOM=/path/to/new-custom-folder
+
+# Which plugins would you like to load?
+# Standard plugins can be found in $ZSH/plugins/
+# Custom plugins may be added to $ZSH_CUSTOM/plugins/
+# Example format: plugins=(rails git textmate ruby lighthouse)
+# Add wisely, as too many plugins slow down shell startup.
+plugins=(git zsh-syntax-highlighting)
+
+source $ZSH/oh-my-zsh.sh
+
+# User configuration
+
+# export MANPATH="/usr/local/man:$MANPATH"
+
+# You may need to manually set your language environment
+# export LANG=en_US.UTF-8
+
+# Preferred editor for local and remote sessions
+# if [[ -n $SSH_CONNECTION ]]; then
+#   export EDITOR='vim'
+# else
+#   export EDITOR='mvim'
+# fi
+
+# Compilation flags
+# export ARCHFLAGS="-arch x86_64"
+
+# Set personal aliases, overriding those provided by oh-my-zsh libs,
+# plugins, and themes. Aliases can be placed here, though oh-my-zsh
+# users are encouraged to define aliases within the ZSH_CUSTOM folder.
+# For a full list of active aliases, run `alias`.
+#
+# Example aliases
+# alias zshconfig="mate ~/.zshrc"
+# alias ohmyzsh="mate ~/.oh-my-zsh"
+plugins=(git colorize zsh-autosuggestions zsh-syntax-highlighting fast-syntax-highlighting zsh-autocomplete)
+source $ZSH/oh-my-zsh.sh
+
+#alias ssh-copy-id='c() { ssh -T $1 "mount -o remount, rw / && mkdir -p .ssh && cat >> .ssh/authorized_keys" < ~/.ssh/id_ecdsa.pub}; c'
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/home/xichen/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/home/xichen/anaconda3/etc/profile.d/conda.sh" ]; then
+        . "/home/xichen/anaconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/home/xichen/anaconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+#
+alias repopull='repo forall -c git pull'
+alias repocheck='repo forall -c git checkout'
+alias cr='cd /home/xichen/ws/release/'
+alias cj='cd /home/xichen/media/jenkins/'
+alias cm='cd /home/xichen/media/'
+alias c5='cd /home/xichen/media/MP500_testdata/mp500/'
+
+alias nv='/home/xichen/ws/docker/software/neovide'
+
+alias yz='yazi'
+
+alias ff='find . -name'
+alias fd='find . -type d -name'
+alias fl='find . -type f -name'
+alias lsf='ls -F | grep "/$"  # 只列出目录'
+
+alias nv_mp502_6.8='cd /home/xichen/ws/muxin/mp502/mxm_navigation && nv .'
+alias nvim_mp502_6.8='cd /home/xichen/ws/muxin/mp502/mxm_navigation && nvim .'
+
+alias nv_mp500_6.8='cd /home/xichen/ws/muxin/mp500_1/mxm_navigation && nv .'
+alias nvim_mp500_6.8='cd /home/xichen/ws/muxin/mp500_1/mxm_navigation && nvim .'
+
+alias nv_mp500_6.9='cd /home/xichen/ws/muxin/mp600/mxm_navigation && nv .'
+alias nvim_mp500_6.9='cd /home/xichen/ws/muxin/mp600/mxm_navigation && nvim .'
+
+alias nv_510_7.1='cd /home/xichen/ws/muxin/mp511/mxm_navigation && nv .'
+alias nvim_mp510_7.1='cd /home/xichen/ws/muxin/mp511/mxm_navigation && nvim .'
+
+alias nv_dev='cd /home/xichen/ws/muxin/mp_code_4/mxm_navigation && nv .'
+alias nvim_dev='cd /home/xichen/ws/muxin/mp_code_4/mxm_navigation && nvim .'
+
+
+# 为 ninja 启用彩色输出
+alias ninja='CLICOLOR_FORCE=1 ninja'
+
+export PATH="$PATH:/opt/nvim/bin"
+
+# remote vscode imshow
+#export DISPLAY=localhost:10.0
+#
+___MY_VMOPTIONS_SHELL_FILE="${HOME}/.jetbrains.vmoptions.sh"; if [ -f "${___MY_VMOPTIONS_SHELL_FILE}" ]; then . "${___MY_VMOPTIONS_SHELL_FILE}"; fi
+export PATH=$HOME/.local/bin:$PATH
+
+export RANGER_LOAD_DEFAULT_RC=false
+
+#export LANG=en_US.UTF-8
+export LC_ALL=C.UTF-8
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export CMAKE_ROOT=/usr/local/share/cmake-3.24
+export PATH=/usr/local/bin:$PATH
+
+if [ -z "$SSH_AUTH_SOCK" ]; then
+   # 检查 ssh-agent 是否正在运行
+   eval "$(ssh-agent -s)"
+   ssh-add ~/.ssh/develop_key
+fi
+
+export EDITOR=vim
+export VISUAL=vim
+
+dexec() {
+    local container_name=${1:-your-default-container-name}
+    local current_dir=$(pwd)
+    docker exec -it -e HOST_PWD="$current_dir" "$container_name" zsh -c "cd '$current_dir' 2>/dev/null || cd ~; exec zsh"
+}
+
+# 启动 SSH 代理
+if [ -z "$SSH_AUTH_SOCK" ]; then
+   # 检查 ssh-agent 是否正在运行
+   eval "$(ssh-agent -s)"
+   ssh-add ~/.ssh/develop_key
+fi                                                                                                                                                       
+
+function mxmake() {
+    local platform=$1
+    local build_type=${2:-Release}  # 默认为 Release，可以作为第二个参数传入
+
+    if [[ -z "$platform" ]]; then
+        echo "错误: 请指定平台 (例如: mxmake mp500)"
+        return 1
+    fi
+
+    case "$platform" in
+        mp500)
+            local kconfig_type="mp500_3588"
+            local toolchain_file="/home/xichen/ws/documents/mp_toolchain/rk3588/mp500_toolchains_v2.4.0_20250427/aarch64-buildroot-linux-gnu_sdk-buildroot/share/buildroot/toolchainfile.cmake"
+            ;;
+        mp600)
+            local kconfig_type="mp600_3588"
+            local toolchain_file="/home/xichen/ws/documents/mp_toolchain/mp600_toolchains_v0.7.1_20250917/aarch64-buildroot-linux-gnu_sdk-buildroot/share/buildroot/toolchainfile.cmake"
+            ;;
+        mp510)
+            local kconfig_type="mp510_3576"
+            local toolchain_file="/home/xichen/ws/documents/mp_toolchain/rk3576_toolchain_v1.2.0_20250703/aarch64-buildroot-linux-gnu_sdk-buildroot/share/buildroot/toolchainfile.cmake"
+            ;;
+        mp300)
+            local kconfig_type="mp300_3576"
+            local toolchain_file="/home/xichen/ws/documents/mp_toolchain/rk3576_toolchain_v1.2.0_20250703/aarch64-buildroot-linux-gnu_sdk-buildroot/share/buildroot/toolchainfile.cmake"
+            ;;
+        mp511)
+            local kconfig_type="mp511_3576"
+            local toolchain_file="/home/xichen/ws/documents/mp_toolchain/rk3576_toolchain_v1.2.0_20250703/aarch64-buildroot-linux-gnu_sdk-buildroot/share/buildroot/toolchainfile.cmake"
+            ;;
+        *)
+            echo "错误: 不支持的平台: $platform"
+	    A
+            echo "支持的平台: mp500, mp600, mp510, mp511"
+            return 1
+            ;;
+    esac
+
+    # 清理 CMake 缓存
+    echo "清理 CMake 缓存..."
+    rm -rf CMakeCache.txt CMakeFiles/
+
+    # 执行 CMake 命令
+    echo "配置 $platform 平台，构建类型: $build_type"
+    cmake .. -G Ninja \
+        -DKCONFIG_TYPE=$kconfig_type \
+        -DCMAKE_TOOLCHAIN_FILE=$toolchain_file \
+        -DCMAKE_BUILD_TYPE=$build_type \
+        -DCMAKE_EXPORT_COMPILE_COMMANDS=1
+
+    # 返回命令执行状态
+    return $?
+}
+
+function mxpush() {
+    local target_ip=$1
+    local strip_option=${2:-"no-strip"}  # 默认不执行 strip
+    
+    # 执行 ninja 构建
+    echo "正在构建项目 (ninja -j 12)..."
+    ninja -j 12
+
+    # 检查构建是否成功
+    if [[ $? -ne 0 ]]; then
+        echo "构建失败，停止后续操作"
+        return 1
+    fi
+
+    # 执行 ninja install
+    echo "正在安装 (ninja install)..."
+    ninja install
+
+    # 检查安装是否成功
+    if [[ $? -ne 0 ]]; then
+        echo "安装失败，停止后续操作"
+        return 1
+    fi
+
+    # 可选的 strip 操作
+    if [[ "$strip_option" == "strip" ]]; then
+        echo "正在执行 strip 操作..."
+        /home/xichen/ws/documents/mp_toolchain/rk3588/mp500_toolchains_v2.4.0_20250427/aarch64-buildroot-linux-gnu_sdk-buildroot/aarch64-buildroot-linux-gnu/bin/strip ./output/*/* || true                                                                                           
+        # 使用 || true 确保即使 strip 失败也继续执行
+    else
+        echo "跳过 strip 操作"
+    fi
+
+    # 如果没有提供IP地址，只构建不同步
+    if [[ -z "$target_ip" ]]; then
+        echo "未提供目标 IP 地址，仅执行构建操作"
+        echo "用法: mxpush <目标IP> [strip](可选)"
+        echo "构建完成"
+        return 0
+    fi
+
+    # 执行 rsync
+    echo "正在同步文件到 $target_ip..."
+    rsync --progress -a -z ./output/ root@$target_ip:/root/muxin
+
+    # 返回 rsync 的状态
+    local rsync_status=$?
+    if [[ $rsync_status -eq 0 ]]; then
+        echo "所有操作完成"
+    else
+        echo "rsync 操作失败，退出代码: $rsync_status"
+    fi
+
+    return $rsync_status
+}
+
+alias super_claude='claude --allow-dangerously-skip-permissions'
+
+function git_cd() {
+    local query=""
+    local max_depth=1
+    local dir branch version tag
+    local -a matches repos
+
+    while (( $# > 0 )); do
+        case "$1" in
+            --max-depth)
+                shift
+                if [[ -z "$1" || ! "$1" =~ '^[0-9]+$' ]]; then
+                    echo "错误: --max-depth 需要非负整数参数"
+                    return 1
+                fi
+                max_depth=$1
+                ;;
+            --max-depth=*)
+                max_depth=${1#*=}
+                if [[ -z "$max_depth" || ! "$max_depth" =~ '^[0-9]+$' ]]; then
+                    echo "错误: --max-depth 需要非负整数参数"
+                    return 1
+                fi
+                ;;
+            -h|--help)
+                echo "用法: git_cd [--max-depth N] list | git_cd [--max-depth N] <version_or_branch>"
+                return 0
+                ;;
+            *)
+                if [[ -z "$query" ]]; then
+                    query="$1"
+                else
+                    echo "错误: 多余参数 '$1'"
+                    echo "用法: git_cd [--max-depth N] list | git_cd [--max-depth N] <version_or_branch>"
+                    return 1
+                fi
+                ;;
+        esac
+        shift
+    done
+
+    if [[ -z "$query" ]]; then
+        echo "用法: git_cd [--max-depth N] list | git_cd [--max-depth N] <version_or_branch>"
+        return 1
+    fi
+
+    while IFS= read -r dir; do
+        dir=${dir#./}
+        [[ -n "$dir" ]] || continue
+        [[ -d "$dir/.git" || -f "$dir/.git" ]] || continue
+        git -C "$dir" rev-parse --is-inside-work-tree >/dev/null 2>&1 || continue
+        repos+=("$dir")
+    done < <(find . -mindepth 1 -maxdepth "$max_depth" -type d -not -path '*/.git*' | sort)
+
+    if [[ "$query" == "list" ]]; then
+        local found=0
+        for dir in "${repos[@]}"; do
+            found=1
+            branch=$(git -C "$dir" symbolic-ref --short -q HEAD 2>/dev/null || git -C "$dir" rev-parse --short HEAD 2>/dev/null)
+            echo "${dir}:${branch}"
+        done
+        (( found )) || echo "当前目录下未找到 Git 仓库"
+        return 0
+    fi
+
+    for dir in "${repos[@]}"; do
+        branch=$(git -C "$dir" symbolic-ref --short -q HEAD 2>/dev/null || true)
+        tag=$(git -C "$dir" describe --tags --abbrev=0 2>/dev/null || true)
+        version=""
+        [[ -f "$dir/VERSION" ]] && version=$(head -n1 "$dir/VERSION" | tr -d '[:space:]')
+
+        if [[ "$query" == "$branch" || "$query" == "$tag" || "$query" == "$version" ]]; then
+            matches+=("$dir")
+        fi
+    done
+
+    if (( ${#matches[@]} == 0 )); then
+        echo "未找到匹配 '$query' 的仓库"
+        return 1
+    fi
+
+    if (( ${#matches[@]} > 1 )); then
+        echo "匹配到多个仓库:"
+        printf '  %s\n' "${matches[@]}"
+        echo "请用更具体的条件"
+        return 2
+    fi
+
+    cd "${matches[1]}" || return 1
+    echo "已进入: $(pwd)"
+}
