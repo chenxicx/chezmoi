@@ -7,6 +7,17 @@
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
+if vim.g.vscode then
+  pcall(vim.api.nvim_del_augroup_by_name, "lazyvim_wrap_spell")
+  vim.api.nvim_create_autocmd("FileType", {
+    pattern = "*",
+    callback = function()
+      vim.opt_local.spell = false
+    end,
+    desc = "VSCode 下禁用拼写检查",
+  })
+end
+
 local diagnostic_signs = {
   Error = " ",
   Warn = " ",
@@ -99,49 +110,118 @@ vim.api.nvim_create_user_command("CMakeTargetSettingsAuto", cmake_target_setting
   desc = "自动修正 CMake cwd 并打开 TargetSettings",
 })
 
--- 配置Ctrl+`打开终端，再次按下则折叠终端
-vim.api.nvim_set_keymap("n", [[<C-\>]], [[:lua ToggleTerminal()<CR>]], { noremap = true, silent = true, desc = "打开/折叠终端" })
-vim.api.nvim_set_keymap("t", [[<C-\>]], [[<C-\><C-n>:lua ToggleTerminal()<CR>]], { noremap = true, silent = true, desc = "打开/折叠终端" })
+-- 使用 Snacks.terminal 管理多终端（支持编号终端）
+local snacks_terminal_slot = 1
 
-function _G.ToggleTerminal()
-  -- 检查是否有终端缓冲区存在
-  local term_bufnr = nil
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.bo[buf].buftype == "terminal" then
-      term_bufnr = buf
-      break
-    end
+local function get_snacks()
+  if _G.Snacks then
+    return _G.Snacks
   end
-
-  -- 检查当前缓冲区是否为终端
-  if vim.bo[vim.api.nvim_get_current_buf()].buftype == "terminal" then
-    -- 如果在终端中，则隐藏终端，并尝试切换到上一个窗口
-    vim.cmd("hide")
-  else
-    -- 如果当前不在终端中
-    if term_bufnr then
-      -- 如果已有终端缓冲区存在
-      local term_win_id = vim.fn.bufwinid(term_bufnr)
-      if term_win_id ~= -1 and vim.api.nvim_win_is_valid(term_win_id) then
-        -- 终端窗口已存在且可见，则切换到该窗口
-        vim.api.nvim_set_current_win(term_win_id)
-      else
-        -- 终端缓冲区存在但隐藏或窗口无效，则在新的底部拆分窗口中打开它
-        vim.cmd("botright 15split")
-        vim.api.nvim_win_set_buf(0, term_bufnr) -- 将当前新窗口的缓冲区设置为终端缓冲区
-      end
-      vim.cmd("startinsert") -- 进入终端模式
-    else
-      -- 如果不存在终端，则创建新终端
-      vim.cmd("botright 15split")
-      vim.cmd("terminal") -- 在新拆分窗口中打开终端
-      vim.cmd("startinsert") -- 进入终端模式
-    end
+  local ok, snacks = pcall(require, "snacks")
+  if ok then
+    return snacks
   end
+  return nil
 end
+
+local function toggle_snacks_terminal(slot)
+  local snacks = get_snacks()
+  if not (snacks and snacks.terminal) then
+    vim.notify("snacks.nvim 未加载", vim.log.levels.ERROR)
+    return
+  end
+  snacks_terminal_slot = math.max(1, slot or snacks_terminal_slot)
+  snacks.terminal(nil, { count = snacks_terminal_slot })
+end
+
+-- Ctrl+\ 作为主终端开关；可用数字前缀指定编号，如 2<C-\>
+vim.keymap.set({ "n", "t" }, [[<C-\>]], function()
+  local slot = vim.v.count > 0 and vim.v.count or snacks_terminal_slot
+  toggle_snacks_terminal(slot)
+end, { noremap = true, silent = true, desc = "打开/折叠终端(支持编号)" })
+
+-- 多终端管理快捷键
+vim.keymap.set("n", "<leader>tt", function()
+  toggle_snacks_terminal(snacks_terminal_slot)
+end, { noremap = true, silent = true, desc = "终端: 切换当前编号" })
+
+vim.keymap.set("n", "<leader>tn", function()
+  toggle_snacks_terminal(snacks_terminal_slot + 1)
+end, { noremap = true, silent = true, desc = "终端: 下一个编号" })
+
+vim.keymap.set("n", "<leader>tp", function()
+  toggle_snacks_terminal(math.max(1, snacks_terminal_slot - 1))
+end, { noremap = true, silent = true, desc = "终端: 上一个编号" })
+
+vim.keymap.set("n", "<leader>tq", function()
+  local snacks = get_snacks()
+  if not (snacks and snacks.terminal and snacks.terminal.list) then
+    vim.notify("snacks.nvim 未加载", vim.log.levels.ERROR)
+    return
+  end
+  for _, term in ipairs(snacks.terminal.list()) do
+    if term and term.hide then
+      term:hide()
+    end
+  end
+end, { noremap = true, silent = true, desc = "终端: 折叠全部" })
+
+vim.keymap.set("n", "<leader>tl", function()
+  local snacks = get_snacks()
+  if not (snacks and snacks.terminal and snacks.terminal.list) then
+    vim.notify("snacks.nvim 未加载", vim.log.levels.ERROR)
+    return
+  end
+
+  local terms = snacks.terminal.list()
+  if #terms == 0 then
+    vim.notify("当前没有可用终端", vim.log.levels.INFO)
+    return
+  end
+
+  local items = {}
+  for _, term in ipairs(terms) do
+    local buf = term.buf
+    if buf and vim.api.nvim_buf_is_valid(buf) then
+      local meta = vim.b[buf].snacks_terminal or {}
+      local slot = meta.id or "?"
+      local name = vim.fn.bufname(buf)
+      table.insert(items, {
+        term = term,
+        buf = buf,
+        label = string.format("[%s] buf:%d %s", slot, buf, name),
+      })
+    end
+  end
+
+  table.sort(items, function(a, b)
+    return a.label < b.label
+  end)
+
+  vim.ui.select(items, {
+    prompt = "选择终端",
+    format_item = function(item)
+      return item.label
+    end,
+  }, function(choice)
+    if not choice then
+      return
+    end
+    if choice.term and choice.term.show then
+      choice.term:show()
+      if vim.api.nvim_get_current_buf() == choice.buf then
+        vim.cmd("startinsert")
+      end
+      return
+    end
+    vim.cmd("buffer " .. choice.buf)
+  end)
+end, { noremap = true, silent = true, desc = "终端: 查看列表" })
 
 -- 添加终端模式下粘贴快捷键 Ctrl+Shift+V
 vim.keymap.set("t", "<C-S-v>", "<C-\\><C-N>\"+pi", { noremap = true, silent = true, desc = "从系统剪贴板粘贴" })
+-- 终端模式下按两次 Esc 进入 Normal 模式
+vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { noremap = true, silent = true, desc = "终端进入 Normal 模式" })
 
 -- 添加快捷键将当前搜索结果填充到 Quickfix 列表
 vim.keymap.set("n", "<leader>sL", function()
@@ -164,4 +244,3 @@ vim.keymap.set("n", "<leader>sL", function()
     vim.notify("在当前文件中未找到与 '" .. last_search .. "' 匹配的结果", vim.log.levels.INFO)
   end
 end, { desc = "用 Quickfix 列表显示当前搜索结果" })
-

@@ -20,6 +20,14 @@ vim.opt.fileencodings = {
 -- 中文相关：帮助文档优先中文（安装了中文帮助包时生效）
 vim.opt.helplang = { "cn", "en" }
 
+-- 全局拼写检查：仅检查英文，忽略中日韩字符（中文不标红）
+vim.opt.spelllang = { "en", "cjk" }
+
+-- VSCode Neovim 场景：关闭拼写检查（不检查英文）
+if vim.g.vscode then
+  vim.opt.spell = false
+end
+
 -- 格式化相关：关闭保存时自动格式化（仍可手动触发）
 vim.g.autoformat = false
 
@@ -58,3 +66,15 @@ vim.opt.expandtab = true -- 使用空格代替Tab
 vim.opt.shiftwidth = 4 -- 默认缩进空格数
 vim.opt.tabstop = 4 -- 显示Tab字符的宽度
 vim.opt.softtabstop = 4 -- 编辑时Tab键宽度
+
+-- 会话保存项：用于按目录恢复窗口、标签页、缓冲区等状态
+vim.opt.sessionoptions = {
+  "buffers",
+  "curdir",
+  "tabpages",
+  "winsize",
+  "help",
+  "globals",
+  "skiprtp",
+  "folds",
+}

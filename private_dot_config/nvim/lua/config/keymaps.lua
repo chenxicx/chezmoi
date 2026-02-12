@@ -35,3 +35,29 @@ map("n", "<leader>mC", "<cmd>CMakeSelectCwd<cr>", { desc = "CMake 切换源码�
 map("n", "<leader>mS", "<cmd>CMakeTargetSettingsAuto<cr>", { desc = "CMake 目标设置(自动修正cwd)" })
 map("n", "<leader>mt", "<cmd>CMakeSelectBuildTarget<cr>", { desc = "CMake 选择构建目标" })
 map("n", "<leader>mq", "<cmd>CMakeQuickBuild<cr>", { desc = "CMake 快速构建目标" })
+
+-- 可视模式复制：@绝对路径#L起始-结束
+map("x", "<leader>yp", function()
+  local file = vim.fn.expand("%:p")
+  if file == "" then
+    vim.notify("当前缓冲区没有文件路径", vim.log.levels.WARN)
+    return
+  end
+
+  local l1 = vim.fn.line("'<")
+  local l2 = vim.fn.line("'>")
+  if l1 > l2 then
+    l1, l2 = l2, l1
+  end
+
+  local text
+  if l1 == l2 then
+    text = string.format("@%s#L%d", file, l1)
+  else
+    text = string.format("@%s#L%d-%d", file, l1, l2)
+  end
+
+  vim.fn.setreg("+", text)
+  vim.fn.setreg('"', text)
+  vim.notify("已复制: " .. text, vim.log.levels.INFO)
+end, { desc = "复制绝对路径+行范围" })
