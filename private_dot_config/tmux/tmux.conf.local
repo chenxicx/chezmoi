@@ -414,10 +414,6 @@ bind \\ split-window -h -c '#{pane_current_path}' #!important
 # 减少 ESC 键延迟（对 vim/neovim 用户很重要）
 set -sg escape-time 0
 
-# move status line to top
-#set -g status-position top
-
-
 # -- tpm -----------------------------------------------------------------------
 
 # while I don't use tpm myself, many people requested official support so here
